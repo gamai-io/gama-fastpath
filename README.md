@@ -97,7 +97,7 @@ make test
 ## Security / deployment
 
 - Default bind is `GAMA_FASTPATH_BIND=0.0.0.0` for LAN/Tailscale callers. On a public
-  host, block the port at the firewall (verified on Contabo: ufw default-DROP, port 8071
+  host, block the port at the firewall (verified on one of our hosts: ufw default-DROP, the port
   unreachable from an external node while 80/443 answer).
 - `POST /store` is **loopback-only**. Remote callers must set `GAMA_FASTPATH_STORE_TOKEN`
   and send it as `X-Store-Token`; without it the endpoint answers `403`.
