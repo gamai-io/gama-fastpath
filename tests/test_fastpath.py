@@ -45,13 +45,13 @@ class T(unittest.TestCase):
     def test_store_gate(self):
         self.assertTrue(f.store_allowed("127.0.0.1", ""))
         self.assertTrue(f.store_allowed("::1", ""))
-        self.assertFalse(f.store_allowed("100.64.0.5", ""))
-        self.assertFalse(f.store_allowed("100.64.0.5", "wrong"))
+        self.assertFalse(f.store_allowed("203.0.113.5", ""))
+        self.assertFalse(f.store_allowed("203.0.113.5", "wrong"))
         old = f.STORE_TOKEN
         try:
             f.STORE_TOKEN = "sekrit"
-            self.assertTrue(f.store_allowed("100.64.0.5", "sekrit"))
-            self.assertFalse(f.store_allowed("100.64.0.5", "wrong"))
+            self.assertTrue(f.store_allowed("203.0.113.5", "sekrit"))
+            self.assertFalse(f.store_allowed("203.0.113.5", "wrong"))
         finally:
             f.STORE_TOKEN = old
 
