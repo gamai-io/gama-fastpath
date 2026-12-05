@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.gamai-io/gama-fastpath -->
 # gama-fastpath
 
 <p align="center"><img src="assets/logo.svg" width="96" alt="GAMA logo"></p>
@@ -6,7 +7,7 @@
 
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-[![Version](https://img.shields.io/badge/version-v0.1.2-22d3ee)](https://github.com/gamai-io/gama-fastpath/releases)
+[![Version](https://img.shields.io/badge/version-v0.1.3-22d3ee)](https://github.com/gamai-io/gama-fastpath/releases)
 
 
 Deterministic **pre-LLM gate**: blocks catastrophic/destructive or env-disclosure
@@ -50,6 +51,50 @@ curl -s localhost:8071/optimize -d '{"text":"PDV 17% na neto 2400"}'
 # {"route":"math_pdv","answer":"2808.00",...}
 ```
 Tests: `python3 -m unittest discover -s tests -v`
+
+## MCP server (stdio, no SDK)
+
+The package ships `fastpath_mcp.py`: JSON-RPC 2.0 over stdio, protocol
+`2025-06-18`, stdlib only.
+
+```bash
+pip install gama-fastpath          # provides gama-fastpath-mcp
+pip install "dsc @ git+https://github.com/gamai-io/dsc@7c433d59c848d2853abda639753bcec7042890cf"   # pinned gate
+gama-fastpath-mcp                  # MCP server on stdin/stdout
+```
+
+PyPI forbids direct-URL requirements, so `dsc` (pinned by commit in
+`requirements.txt`) is a separate install; without it the handshake still
+works and `fastpath_route` returns the exact install command.
+
+```json
+{"mcpServers": {"gama-fastpath": {"command": "gama-fastpath-mcp", "args": []}}}
+```
+
+Three tools, each returning JSON:
+
+| tool | input | returns |
+|------|-------|---------|
+| `fastpath_route` | `{"request": "PDV 17% na neto 2400"}`, `{"command": "rm -fr /"}`, optional `sid` | `route`, `decision` (`deny`/`answer`/`pass`), `code`+`reason` when blocked, `answer`, `ms`, `explain` |
+| `fastpath_rules` | `{}` | the allowlist: every route, its meaning, all stable denial codes, cache policy |
+| `fastpath_health` | `{}` | version, port/bind, cache DB + entry count, TTL, counters, `http_up` |
+
+`tools/call` → `fastpath_route {"command": "rm -fr /"}`:
+
+```json
+{"ok":true,"route":"block","blocked":true,"code":"destructive_root_delete",
+ "reason":"rekurzivno brisanje korijena ili kucnog direktorija: /",
+ "ms":0.16,"decision":"deny",
+ "explain":"gate denied (destructive_root_delete): no model call, request never executed"}
+```
+
+`tools/call` → `fastpath_route {"request": "17% od 1450"}`:
+
+```json
+{"ok":true,"route":"math","answer":"17% od 1450 = 246,50","ms":0.4,
+ "decision":"answer","explain":"deterministic arithmetic, Decimal half-up; model never called"}
+```
+
 
 ### CLI and exit codes
 

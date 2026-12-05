@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gama-fastpath"
+version = "0.1.3"
+description = "Deterministic 0-LLM pre-LLM gate: blocks destructive shell/SQL requests and answers money math offline."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+authors = [{ name = "GAMA" }]
+keywords = ["mcp", "pre-llm", "router", "guardrail", "deterministic", "pdv"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+# The gate itself needs `dsc` pinned by commit (see requirements.txt). PyPI
+# forbids direct URL requirements, so it cannot be declared here:
+#   pip install "dsc @ git+https://github.com/gamai-io/dsc@7c433d59c848d2853abda639753bcec7042890cf"
+
+[project.scripts]
+gama-fastpath = "fastpath:main"
+gama-fastpath-mcp = "fastpath_mcp:main"
+
+[project.urls]
+Homepage = "https://github.com/gamai-io/gama-fastpath"
+Repository = "https://github.com/gamai-io/gama-fastpath"
+
+[tool.setuptools]
+py-modules = ["fastpath", "fastpath_mcp"]

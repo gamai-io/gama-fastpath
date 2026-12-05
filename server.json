@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gamai-io/gama-fastpath",
+  "title": "GAMA FastPath",
+  "description": "0-LLM pre-LLM gate: blocks destructive shell/SQL, answers money math offline.",
+  "version": "0.1.3",
+  "repository": {
+    "url": "https://github.com/gamai-io/gama-fastpath",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "gama-fastpath",
+      "version": "0.1.3",
+      "runtimeHint": "python",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
