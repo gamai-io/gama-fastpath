@@ -30,7 +30,7 @@ jobs:
           PY
       - name: Build sdist and wheel
         run: python -m build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/*
@@ -79,7 +79,7 @@ jobs:
           (cd dist && sha256sum *.whl *.tar.gz | tee SHA256SUMS)
           ots stamp dist/SHA256SUMS
           ots info dist/SHA256SUMS.ots | head -6 || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: attestations
           path: |
